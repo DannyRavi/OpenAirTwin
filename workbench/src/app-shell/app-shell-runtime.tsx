@@ -50,6 +50,10 @@ const shellCommandNames = new Set([
   "entry.sidebar.toggle",
   "entry.tile.toggle",
   "loading.cancel",
+  "measure.mode.set",
+  "measure.point.clear",
+  "measure.point.pick",
+  "measure.unit.set",
   "performance.categories.hideHeavy",
   "performance.categories.showAll",
   "performance.category.toggle",
@@ -64,6 +68,7 @@ const shellCommandNames = new Set([
   "workbench.mode.toggle",
   "workbench.resize",
   "workbench.transient.dismiss",
+  "workbench.view.select",
 ]);
 
 function owner(container: ParentNode, name: string): Element {

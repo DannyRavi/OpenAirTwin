@@ -27,10 +27,38 @@ export interface PerformanceCategoryViewModel {
   readonly visible: boolean;
 }
 
+export interface MeasureRowViewModel {
+  readonly id: string;
+  readonly label: string;
+  readonly value: string;
+}
+
+export interface MeasurePointViewModel {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+}
+
+export interface MeasureUiSnapshot {
+  readonly mode: "distance" | "size";
+  readonly unit: "m" | "in";
+  readonly pickTarget: "a" | "b" | null;
+  readonly hint: string;
+  readonly summary: string;
+  readonly secondary: string;
+  readonly rows: readonly MeasureRowViewModel[];
+  readonly hasA: boolean;
+  readonly hasB: boolean;
+  readonly ready: boolean;
+  readonly a: MeasurePointViewModel | null;
+  readonly b: MeasurePointViewModel | null;
+}
+
 export interface ShellUiSnapshot {
   readonly entryPlaces: readonly EntryPlaceResultViewModel[];
   readonly tiles: readonly TileSelectionViewModel[];
   readonly performanceCategories: readonly PerformanceCategoryViewModel[];
+  readonly measure: MeasureUiSnapshot;
 }
 
 export interface ShellUiModel {
@@ -42,6 +70,7 @@ export interface ShellUiModel {
   readonly updatePerformanceCategories: (
     categories: readonly PerformanceCategoryViewModel[],
   ) => void;
+  readonly updateMeasure: (patch: Partial<MeasureUiSnapshot>) => void;
   readonly dispose: () => void;
 }
 
@@ -50,6 +79,20 @@ export function createShellUiModel(): ShellUiModel {
     entryPlaces: [],
     tiles: [],
     performanceCategories: [],
+    measure: {
+      mode: "distance",
+      unit: "m",
+      pickTarget: null,
+      hint: "Pick point A and point B to start measuring.",
+      summary: "--",
+      secondary: "",
+      rows: [],
+      hasA: false,
+      hasB: false,
+      ready: false,
+      a: null,
+      b: null,
+    },
   };
   const store = new ObservableStateAdapter(() => snapshot);
   let disposed = false;
@@ -68,6 +111,9 @@ export function createShellUiModel(): ShellUiModel {
     },
     updatePerformanceCategories(performanceCategories) {
       update({ performanceCategories: [...performanceCategories] });
+    },
+    updateMeasure(patch) {
+      update({ measure: { ...snapshot.measure, ...patch } });
     },
     dispose() {
       if (disposed) return;

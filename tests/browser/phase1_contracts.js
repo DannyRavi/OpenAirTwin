@@ -1,6 +1,7 @@
 const OWNERS = Object.freeze({
   deepmimo: "feature:deepmimo",
   link: "feature:link",
+  measure: "feature:measure",
   mobility: "feature:mobility",
   radar: "feature:radar",
   radiomap: "feature:radiomap",
@@ -56,6 +57,10 @@ const BUTTON_COMMANDS = Object.freeze({
   btnDeepMimoClearRoi: "deepmimo.roi.clear",
   btnDeepMimoPickRoi: "deepmimo.roi.pick",
   btnDeepMimoPickTx: "deepmimo.device.pickTx",
+  btnMeasureClear: "measure.point.clear",
+  btnMeasureClearPanel: "measure.point.clear",
+  btnMeasurePickA: "measure.point.pick",
+  btnMeasurePickB: "measure.point.pick",
   btnEnterScene: "entry.scene.enter",
   btnEntryFitMap: "entry.map.fit",
   btnEntryFocusSelection: "entry.map.focusSelection",
@@ -106,6 +111,10 @@ const BUTTON_COMMANDS = Object.freeze({
   tabDeepMimo: "workbench.feature.activate",
   tabLink: "workbench.feature.activate",
   tabMobility: "workbench.feature.activate",
+  measureModeDistance: "measure.mode.set",
+  measureModeSize: "measure.mode.set",
+  measureUnitImperial: "measure.unit.set",
+  measureUnitMetric: "measure.unit.set",
   tabRadar: "workbench.feature.activate",
   tabRadiomap: "workbench.feature.activate",
 });
@@ -161,6 +170,7 @@ function ownerForId(id) {
   if (/^(radar|btnRadar|btnCancelRadar|btnRetryRadar|btnAddRadar|btnPickRadar|btnFocusRadar|btnRemoveRadar|btnSolveRadar|tabRadar)/.test(id)) return OWNERS.radar;
   if (/^(deepMimo|deepmimo|btnDeepMimo|btnRunDeepMimo|tabDeepMimo)/.test(id)) return OWNERS.deepmimo;
   if (/^(mobility|btnMobility|btnRunMobility|btnPickMobility|tabMobility)/.test(id)) return OWNERS.mobility;
+  if (/^(measure|btnMeasure|measureMode|measureUnit|measureRow|measurePanel)/.test(id)) return OWNERS.measure;
   if (/^(rm|radiomap|btnRunRadiomap|btnPickRm|tabRadiomap)/.test(id)) return OWNERS.radiomap;
   if (/^(link|path|btnSolveLink|btnPickLink|tabLink)/.test(id)) return OWNERS.link;
   if (id === "btnOrbitTx") return OWNERS.deviceDock;
