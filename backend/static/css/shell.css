@@ -1071,4 +1071,280 @@
     border-radius:var(--oat-radius-3xl);
   }
 }
+
+  /* Workspace section switch (Analysis / Measure). Mirrors the source
+     implementation's workspace navigation using this shell's tokens. */
+  .workspaceNav {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--oat-space-3);
+    margin: 0 0 var(--oat-space-10);
+    padding: var(--oat-space-3);
+    border: 1px solid var(--oat-color-rgba-130-140-160-0-22);
+    border-radius: var(--oat-radius-pill);
+    background: var(--oat-color-rgba-130-140-160-0-16);
+  }
+
+  .workspaceNavBtn {
+    min-width: 0;
+    height: 30px;
+    border: 0;
+    border-radius: var(--oat-radius-pill);
+    background: transparent;
+    color: var(--oat-color-5f7393);
+    font: inherit;
+    font-size: var(--oat-font-size-12);
+    font-weight: 850;
+    cursor: pointer;
+  }
+
+  .workspaceNavBtn:hover {
+    color: var(--oat-color-1f64e0);
+  }
+
+  .workspaceNavBtn.active {
+    background: var(--oat-color-white);
+    color: var(--oat-color-1f64e0);
+    box-shadow: 0 4px 10px rgba(24, 38, 62, 0.12);
+  }
+
+  .workspaceNavBtn:focus-visible {
+    outline: 2px solid var(--oat-accent-primary);
+    outline-offset: 1px;
+  }
+
+  /* Measure workspace panel. */
+  .measureView {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oat-space-10);
+  }
+
+  .hx-measure-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oat-space-10);
+  }
+
+  .hx-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oat-space-6);
+    padding: var(--oat-space-10);
+    border: 1px solid var(--oat-color-rgba-130-140-160-0-22);
+    border-radius: var(--oat-radius-lg);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .hx-section-title {
+    margin: 0;
+    color: var(--oat-text-muted);
+    font-size: var(--oat-font-size-11);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hx-segment {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--oat-space-3);
+    padding: var(--oat-space-3);
+    border: 1px solid var(--oat-color-rgba-130-140-160-0-22);
+    border-radius: var(--oat-radius-pill);
+    background: var(--oat-color-rgba-130-140-160-0-16);
+  }
+
+  .hx-segment--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hx-segment-btn {
+    height: 30px;
+    min-width: 0;
+    border: 0;
+    border-radius: var(--oat-radius-pill);
+    background: transparent;
+    color: var(--oat-color-5f7393);
+    font: inherit;
+    font-size: var(--oat-font-size-12);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .hx-segment-btn.is-active {
+    background: var(--oat-color-1f64e0);
+    color: var(--oat-color-white);
+  }
+
+  .hx-segment-btn:focus-visible {
+    outline: 2px solid var(--oat-accent-primary);
+    outline-offset: 1px;
+  }
+
+  .hx-hint {
+    margin: 0;
+    color: var(--oat-text-muted);
+    font-size: var(--oat-font-size-11);
+    line-height: 1.45;
+  }
+
+  .hx-measure-summary {
+    margin: 0;
+    color: var(--oat-text-primary);
+    font-size: var(--oat-font-size-18);
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hx-key-values {
+    display: grid;
+    gap: var(--oat-space-5);
+    margin: 0;
+  }
+
+  .hx-key-values > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--oat-space-8);
+  }
+
+  .hx-key-values dt {
+    margin: 0;
+    color: var(--oat-text-muted);
+    font-size: var(--oat-font-size-11);
+    font-weight: 700;
+  }
+
+  .hx-key-values dd {
+    margin: 0;
+    color: var(--oat-color-1f2c42);
+    font-size: var(--oat-font-size-12);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hx-btn {
+    height: 34px;
+    border: 1px solid var(--oat-color-rgba-130-140-160-0-35);
+    border-radius: var(--oat-radius-pill);
+    background: var(--oat-color-white);
+    color: var(--oat-color-1f2c42);
+    font: inherit;
+    font-size: var(--oat-font-size-12);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .hx-btn--block {
+    width: 100%;
+  }
+
+  .hx-btn--ghost {
+    background: transparent;
+  }
+
+  .hx-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .hx-btn:focus-visible {
+    outline: 2px solid var(--oat-accent-primary);
+    outline-offset: 1px;
+  }
+
+  /* Measurement point inputs inside the device dock. */
+  .measureCoordPanel {
+    min-width: 0;
+  }
+
+  .measureCoordRows {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--oat-space-5);
+    min-width: 0;
+  }
+
+  .measureCoordGroup {
+    display: flex;
+    align-items: center;
+    gap: var(--oat-space-6);
+    min-width: 0;
+  }
+
+  .measurePointBadge {
+    display: grid;
+    place-items: center;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    background: rgba(245, 158, 11, 0.16);
+    color: #f59e0b;
+    font-size: var(--oat-font-size-10);
+    font-weight: 800;
+  }
+
+  .measureCoordGroup + .measureCoordGroup .measurePointBadge {
+    border-color: rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.14);
+    color: #22d3ee;
+  }
+
+  .measureCoordReadout {
+    display: flex;
+    align-items: baseline;
+    gap: var(--oat-space-6);
+    padding-top: var(--oat-space-4);
+    border-top: 1px solid var(--oat-color-rgba-130-140-160-0-22);
+  }
+
+  .measureCoordDistance {
+    color: var(--oat-color-1f2c42);
+    font-size: var(--oat-font-size-13);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .measureCoordUnit {
+    color: var(--oat-color-5f7393);
+    font-size: var(--oat-font-size-9);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .measureDevicePick.active {
+    background: var(--oat-color-1f64e0);
+    color: var(--oat-color-white);
+  }
+
+  .measureDevicePick[aria-pressed="true"] {
+    background: var(--oat-color-1f64e0);
+    color: var(--oat-color-white);
+  }
+
+  /* Workspace view switching: analysis controls stay mounted (their DOM
+     identity is part of the public contract) and are hidden with CSS while
+     the Measure workspace is active. */
+  #uiBody > .measureView {
+    display: none;
+  }
+
+  #ui[data-workspace-view="measure"] #uiBody > .measureView {
+    display: flex;
+  }
+
+  #ui[data-workspace-view="measure"] #uiBody > .paramGroup.modeSelector,
+  #ui[data-workspace-view="measure"] #uiBody > .tileStateCache,
+  #ui[data-workspace-view="measure"] #uiBody > .oat-react-mount[data-oat-react-owner="control-form"] {
+    display: none !important;
+  }
 }

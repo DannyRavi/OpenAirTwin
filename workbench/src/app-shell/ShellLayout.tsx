@@ -1,3 +1,6 @@
+import { useCallback, useState } from "react";
+
+import { useUiCommand } from "../app/use-ui-command.ts";
 import { ControlSurface } from "../features/controls/ControlSurface.tsx";
 import type { ControlSurfaceModel } from "../features/controls/control-surface-model.ts";
 import { DeepMimoDatasetTray } from "../features/deepmimo/DeepMimoDatasetTray.tsx";
@@ -9,6 +12,8 @@ import {
   PerformanceCategoryList,
   TileSelectionList,
 } from "./ShellCollections.tsx";
+import { useFeatureSnapshot } from "../runtime/observable-state.ts";
+import { MeasurePanel } from "./MeasurePanel.tsx";
 import type { ShellUiModel } from "./shell-ui-model.ts";
 
 export function ShellLayout({
@@ -22,6 +27,16 @@ export function ShellLayout({
   readonly resultModel: ResultDockModel;
   readonly shellModel: ShellUiModel;
 }) {
+  const [view, setView] = useState<"analysis" | "measure">("analysis");
+  const dispatch = useUiCommand();
+  const shellSnapshot = useFeatureSnapshot(shellModel.store);
+  const changeView = useCallback(
+    (next: "analysis" | "measure") => {
+      setView(next);
+      void dispatch({ name: "workbench.view.select", payload: { view: next } });
+    },
+    [dispatch],
+  );
   return (
     <>
       <div
@@ -347,7 +362,7 @@ export function ShellLayout({
           </svg>
         </span>
       </button>
-      <div id="ui" className="oat-panel">
+      <div id="ui" className="oat-panel" data-workspace-view={view}>
         <div className="uiHead">
           <div className="uiTitleBlock" aria-label="OpenAirTwin">
             <img
@@ -357,6 +372,28 @@ export function ShellLayout({
             />
           </div>
         </div>
+        <nav className="workspaceNav" aria-label="Workspace sections">
+          <button
+            className={`workspaceNavBtn${view === "analysis" ? " active" : ""}`}
+            type="button"
+            aria-pressed={view === "analysis"}
+            onClick={() => {
+              changeView("analysis");
+            }}
+          >
+            {"Analysis"}
+          </button>
+          <button
+            className={`workspaceNavBtn${view === "measure" ? " active" : ""}`}
+            type="button"
+            aria-pressed={view === "measure"}
+            onClick={() => {
+              changeView("measure");
+            }}
+          >
+            {"Measure"}
+          </button>
+        </nav>
         <div id="uiBody" className="oat-scroll-region">
           <details className="paramGroup modeSelector" id="modeSelector">
             <summary
@@ -445,6 +482,9 @@ export function ShellLayout({
           </div>
           <div className="oat-react-mount" data-oat-react-owner="control-form">
             <ControlSurface section="form" store={controlModel.store} />
+          </div>
+          <div className="workspaceView measureView" data-view="measure">
+            <MeasurePanel measure={shellSnapshot.measure} />
           </div>
         </div>
       </div>
