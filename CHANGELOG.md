@@ -5,6 +5,8 @@ All notable changes to OpenAirTwin are recorded here. This project follows
 
 ## [Unreleased]
 
+
+## [1.3.0] - 2026-11-30
 ### Added
 
 - Added `backend.tools.import_gba_buildings`, which resolves official
@@ -32,10 +34,8 @@ All notable changes to OpenAirTwin are recorded here. This project follows
 
 ### Documentation
 
-- Documented official GlobalBuildingAtlas acquisition, licensing, attribution,
-  redistribution restrictions, tile identification, and runtime scene loading in
-  [`docs/gba-buildings.md`](docs/gba-buildings.md) and
-  [`docs/data-licenses.md`](docs/data-licenses.md).
+- Documented official GlobalBuildingAtlas acquisition, licensing, attribution, redistribution restrictions, tile identification, and runtime scene loading in [`docs/gba-buildings.md`](docs/gba-buildings.md) and [`docs/data-licenses.md`](docs/data-licenses.md).
+
 
 ## [1.2.0] - 2026-11-22
 
